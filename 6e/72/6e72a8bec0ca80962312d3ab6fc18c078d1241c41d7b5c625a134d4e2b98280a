@@ -13,6 +13,8 @@
 
 - Accept literal filenames and other positional arguments after `--` in registered CLI commands. [#25985](https://github.com/morluto/rea/issues/25985).
 
+- Leave out the `data` section when `--full-output --format md` is combined with a token window and `--filter-output` matches nothing. It used to print the text `undefined`.
+
 - Keep macOS process helper files out of the application directory when you run `analyze` or `analyze-javascript-application` with your cache inside it.
 
 - Shorten the `detail` guidance shared by MCP tools. The `files` and `native` packs use less space in `tools/list` and keep the same tools, defaults and recovery options.
@@ -61,6 +63,8 @@
 
 - Report partial Debian package coverage when the first control paragraph lacks a package name, version, or architecture. [#25665](https://github.com/morluto/rea/pull/25665). Thanks @ShuaixinHuang.
 
+- Look up result schemas with `rea <command> --schema --json`. The `outputSchemas` field identifies the command or its routed operations. Plain text, Markdown and help stay unchanged. [#26416](https://github.com/morluto/rea/pull/26416). Thanks @Lunarfang08.
+
 - Avoid reporting a possible continuation in `inspect-file-strings` when the visible byte of a split UTF-16 code unit rules out a printable character.
 
 - Read positive zero-padded PAX record lengths in TAR and Debian packages, including archives written by OCaml tar. [#25657](https://github.com/morluto/rea/pull/25657). Thanks @2SinceJuly.
@@ -69,13 +73,19 @@
 
 - Honor cancellation while Go binary and PE resource inspections wait for an earlier file handle to close. The existing cleanup continues.
 
+- Reject browser scenario results that arrive at or after the command deadline even when the timeout callback has not run yet. Release any late session.
+
 - Stop setting up service-worker rules for a detached browser frame when a command reply arrives late. Keep the replacement frame under the selected policy.
+
+- Close the startup proxy and Chromium process only once when a storage-seeded launch finishes after its deadline.
 
 - Avoid closing a late browser context again when retrying profile removal. Callers waiting for the same release now observe the same result.
 
 - Share a single browser WebSocket when a second observation starts as the first connection opens. This avoids an extra connection to the same browser endpoint.
 
 - Keep both errors when a browser WebSocket fails to close and forced termination also throws, even if the first exception was `undefined`.
+
+- Keep both cleanup failures when a browser scenario cannot detach its page session and the subsequent browser disconnect also fails.
 
 - Report browser target cleanup failures even when the callback rejects without a reason. If the socket also fails to close, retain both failures in order.
 
